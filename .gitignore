@@ -1,0 +1,13 @@
+# 원본 파일은 배포하지 않습니다.
+# assets/ 에는 회전·가림 처리 전 초음파 원본과 참고 이미지가 들어 있습니다.
+assets/*
+!assets/data.js
+
+# 가림 처리 전 원본 영상 (환자번호·생년월일·병원명이 그대로 남아 있음)
+media/_원본영상/
+
+# 로컬 전용
+_모바일미리보기.html
+node_modules/
+.DS_Store
+Thumbs.db

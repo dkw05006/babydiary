@@ -1,0 +1,1300 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>똘망이 기록장</title>
+<meta name="description" content="2027년 2월 23일에 만날 똘망이의 열 달 기록">
+<meta name="robots" content="noindex, nofollow, noarchive">
+
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500&display=swap">
+<script src="https://code.iconify.design/iconify-icon/2.3.0/iconify-icon.min.js"></script>
+
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      fontFamily: {
+        sans: ['Pretendard', 'system-ui', 'sans-serif'],
+        display: ['Fraunces', 'Pretendard', 'serif']
+      },
+      colors: {
+        cream:  { 50:'#FDFBF7', 100:'#F9F3EA', 200:'#F2E8DA', 300:'#E8DAC6', 400:'#D9C6AE' },
+        ink:    { DEFAULT:'#2B2621', soft:'#5B5148', mute:'#8C8175' },
+        clay:   { DEFAULT:'#C4735A', deep:'#A55940', soft:'#E9C7B8', wash:'#F8EAE3' },
+        sage:   { DEFAULT:'#8C9C83', soft:'#DCE3D6' }
+      },
+      borderRadius: { '4xl':'2rem', '5xl':'2.5rem' }
+    }
+  }
+}
+</script>
+
+<style>
+  :root { --ease: cubic-bezier(0.16, 1, 0.3, 1); }
+
+  html { scroll-behavior: smooth; }
+  body {
+    word-break: keep-all;
+    overflow-wrap: break-word;
+    background-color: #FDFBF7;
+    color: #2B2621;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* 종이 질감 노이즈 — 고정 레이어에만 */
+  .grain {
+    position: fixed; inset: 0; z-index: 60; pointer-events: none; opacity: .035;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* 앰비언트 블롭 */
+  .blob { position:absolute; border-radius:9999px; filter: blur(60px); pointer-events:none; contain: paint; }
+  @keyframes float { 0%,100%{ transform: translateY(0) } 50%{ transform: translateY(-16px) } }
+  @keyframes floatSlow { 0%,100%{ transform: translateY(0) scale(1) } 50%{ transform: translateY(-24px) scale(1.03) } }
+  .float { animation: float 6s ease-in-out infinite; }
+  .float-slow { animation: floatSlow 9s ease-in-out infinite; }
+
+  /* 스크롤 진입 */
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(1.75rem); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .reveal { opacity: 0; }
+  .reveal.in {
+    animation: fadeInUp .9s var(--ease) forwards;
+    animation-delay: calc(var(--i, 0) * 80ms);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .reveal, .reveal.in { opacity:1 !important; animation:none !important; }
+    .float, .float-slow { animation: none !important; }
+    html { scroll-behavior: auto; }
+  }
+
+  .ease-spring { transition: all .5s var(--ease); }
+
+  /* 심박 */
+  @keyframes beat { 0%,100%{ transform: scale(1) } 14%{ transform: scale(1.14) } 28%{ transform: scale(1) } 42%{ transform: scale(1.09) } }
+  .beat { animation: beat 1.6s ease-in-out infinite; transform-origin: center; }
+
+  /* 슬라이더 */
+  input[type=range].wk {
+    -webkit-appearance: none; appearance: none; width: 100%; height: 6px;
+    border-radius: 999px; outline: none; background: #EBDFCE;
+  }
+  input[type=range].wk::-webkit-slider-thumb {
+    -webkit-appearance: none; appearance: none;
+    width: 30px; height: 30px; border-radius: 999px; cursor: grab;
+    background: #FFFDF9; border: 1px solid rgba(196,115,90,.35);
+    box-shadow: 0 6px 18px -6px rgba(165,89,64,.45), inset 0 1px 1px rgba(255,255,255,.9);
+    transition: transform .4s var(--ease);
+  }
+  input[type=range].wk::-webkit-slider-thumb:hover { transform: scale(1.12); }
+  input[type=range].wk::-webkit-slider-thumb:active { cursor: grabbing; transform: scale(.96); }
+
+  /* 필름 그리드 */
+  .masonry { column-gap: 1rem; }
+  .masonry > * { break-inside: avoid; margin-bottom: 1rem; }
+  @media (min-width: 640px)  { .masonry { column-count: 2; } }
+  @media (min-width: 1024px) { .masonry { column-count: 3; } }
+
+  ::selection { background: #E9C7B8; color: #2B2621; }
+</style>
+</head>
+
+<body class="font-sans antialiased selection:bg-clay-soft">
+<div class="grain"></div>
+
+<!-- ══════════════════════════════════════════════════════════════════
+     일러스트 스프라이트 (직접 그린 태아 · 아기 일러스트)
+     ══════════════════════════════════════════════════════════════ -->
+<svg width="0" height="0" aria-hidden="true" style="position:absolute">
+  <!-- ── 일러스트 공통 팔레트 ────────────────────────────────
+       외곽선 #6B4436 · 피부 #FDE7D6 · 그늘 #F7D3BC
+       볼터치 #F49A93 · 머리카락 #B07A55 · 자궁 #F6C6C6
+       참고 이미지(굵은 아웃라인·큰 볼터치·감은 웃는 눈) 스타일
+       ──────────────────────────────────────────────────── -->
+
+  <!-- 하트 -->
+  <symbol id="ill-heart" viewBox="0 0 24 24">
+    <path d="M12 21.2l-1.4-1.3C5.4 15.2 2 12.1 2 8.3 2 5.2 4.4 2.8 7.5 2.8c1.7 0 3.4.8 4.5 2.1 1.1-1.3 2.7-2.1 4.5-2.1 3.1 0 5.5 2.4 5.5 5.5 0 3.8-3.4 6.9-8.6 11.6L12 21.2z"
+          fill="#F79C96" stroke="#6B4436" stroke-width="1.6" stroke-linejoin="round"/>
+  </symbol>
+
+  <!-- 임신테스트기 -->
+  <symbol id="ill-test" viewBox="0 0 120 120">
+    <g stroke="#6B4436" stroke-width="3.2" stroke-linejoin="round">
+      <rect x="14" y="46" width="92" height="28" rx="14" fill="#FFFBF4"/>
+      <rect x="19" y="51" width="26" height="18" rx="9" fill="#F2E8DA"/>
+      <rect x="58" y="52" width="34" height="16" rx="8" fill="#FFF6EC"/>
+    </g>
+    <rect x="66" y="55" width="4" height="10" rx="2" fill="#E0645C"/>
+    <rect x="79" y="55" width="4" height="10" rx="2" fill="#E0645C"/>
+    <use href="#ill-heart" x="88" y="16" width="26" height="26"/>
+  </symbol>
+
+  <!-- 아기 발자국 -->
+  <symbol id="ill-foot" viewBox="0 0 120 120">
+    <g fill="#FBD7C6" stroke="#6B4436" stroke-width="3.2" stroke-linejoin="round">
+      <path d="M42 96c-9-7-11-21-5-34 6-14 18-25 30-27 10-2 17 5 17 15 0 12-6 23-13 33-7 10-15 18-22 18-3 0-5-1-7-2z"/>
+      <ellipse cx="86" cy="26" rx="9.5" ry="8.2" transform="rotate(-22 86 26)"/>
+      <circle cx="99" cy="36" r="6.3"/>
+      <circle cx="104" cy="49" r="5.5"/>
+      <circle cx="104" cy="62" r="4.7"/>
+      <circle cx="99" cy="74" r="4"/>
+    </g>
+  </symbol>
+
+  <!-- 배냇저고리 -->
+  <symbol id="ill-onesie" viewBox="0 0 120 120">
+    <g stroke="#6B4436" stroke-width="3.2" stroke-linejoin="round">
+      <path d="M44 26h32l18 12-8 14-8-5v45a6 6 0 0 1-6 6H48a6 6 0 0 1-6-6V47l-8 5-8-14 18-12z" fill="#FFFBF4"/>
+      <path d="M44 26c0 9 7 14 16 14s16-5 16-14" fill="none"/>
+    </g>
+    <circle cx="60" cy="66" r="4" fill="#F49A93"/>
+    <circle cx="60" cy="80" r="4" fill="#F49A93"/>
+  </symbol>
+
+  <!-- 달과 별 -->
+  <symbol id="ill-moon" viewBox="0 0 120 120">
+    <path d="M76 20a40 40 0 1 0 24 72A46 46 0 0 1 76 20z" fill="#FBEBD2" stroke="#6B4436" stroke-width="3.2" stroke-linejoin="round"/>
+    <path d="M94 28l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="#FBEBD2" stroke="#6B4436" stroke-width="2.6" stroke-linejoin="round"/>
+  </symbol>
+
+  <!-- 잎사귀 -->
+  <symbol id="ill-leaf" viewBox="0 0 120 120">
+    <path d="M94 22C58 24 30 44 26 76c-2 15 4 24 4 24s11-2 21-11c23-19 36-43 43-67z" fill="#DCE7D4" stroke="#6B4436" stroke-width="3.2" stroke-linejoin="round"/>
+    <path d="M88 30C64 45 44 63 34 94" fill="none" stroke="#6B4436" stroke-width="2.6" stroke-linecap="round"/>
+  </symbol>
+</svg>
+
+<!-- ══════════════════════════════════════════════════════════════════
+     NAV — 떠 있는 유리 알약
+     ══════════════════════════════════════════════════════════════ -->
+<header class="fixed top-0 inset-x-0 z-40 pt-4 px-4">
+  <nav class="mx-auto w-full max-w-fit rounded-full backdrop-blur-xl bg-cream-50/70 ring-1 ring-cream-300/70 shadow-[0_14px_40px_-22px_rgba(90,70,55,.5),inset_0_1px_0_rgba(255,255,255,.9)]">
+    <div class="flex items-center gap-1 sm:gap-2 pl-4 pr-2 py-2">
+      <a href="#top" class="flex items-center gap-2 pr-2 sm:pr-3 shrink-0">
+        <span class="grid place-items-center w-7 h-7 rounded-full bg-clay-wash ring-1 ring-clay-soft">
+          <iconify-icon icon="solar:heart-bold-duotone" class="text-clay text-[15px]"></iconify-icon>
+        </span>
+        <span class="font-display text-[15px] tracking-tight text-ink hidden sm:inline">똘망이</span>
+      </a>
+      <span class="w-px h-5 bg-cream-300 hidden sm:block"></span>
+      <a href="#growth"   class="ease-spring px-3 py-2 rounded-full text-[13px] font-medium text-ink-soft hover:text-ink hover:bg-cream-200/80">성장</a>
+      <a href="#timeline" class="ease-spring px-3 py-2 rounded-full text-[13px] font-medium text-ink-soft hover:text-ink hover:bg-cream-200/80">기록</a>
+      <a href="#gallery"  class="ease-spring px-3 py-2 rounded-full text-[13px] font-medium text-ink-soft hover:text-ink hover:bg-cream-200/80 hidden sm:block">사진</a>
+      <a href="#letter"   class="ease-spring px-3 py-2 rounded-full text-[13px] font-medium text-ink-soft hover:text-ink hover:bg-cream-200/80 hidden sm:block">편지</a>
+      <a href="#timeline" class="ease-spring group ml-1 flex items-center gap-2 rounded-full bg-ink pl-4 pr-1.5 py-1.5 text-[13px] font-medium text-cream-50 hover:scale-[1.02] active:scale-[.98]">
+        <span class="hidden sm:inline">기록 보기</span><span class="sm:hidden">기록</span>
+        <span class="grid place-items-center w-7 h-7 rounded-full bg-cream-50/15">
+          <iconify-icon icon="solar:arrow-right-linear" class="text-[14px] ease-spring group-hover:translate-x-0.5"></iconify-icon>
+        </span>
+      </a>
+    </div>
+  </nav>
+</header>
+
+<main id="top">
+
+<!-- ══════════════════════════════════════════════════════════════════
+     HERO — 에디토리얼 스플릿
+     ══════════════════════════════════════════════════════════════ -->
+<section class="relative min-h-[100dvh] overflow-hidden flex items-center pt-28 pb-16">
+  <div class="blob w-[38rem] h-[38rem] -top-40 -right-40 bg-clay-soft/40"></div>
+  <div class="blob w-[30rem] h-[30rem] top-1/3 -left-40 bg-sage-soft/50"></div>
+  <div class="blob w-[24rem] h-[24rem] bottom-0 right-1/4 bg-cream-300/50"></div>
+
+  <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+    <div class="grid lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+
+      <!-- 좌 : 타이포 -->
+      <div class="lg:col-span-6 xl:col-span-5">
+        <div class="reveal in inline-flex items-center gap-2 rounded-full bg-clay-wash px-3 py-1 ring-1 ring-clay-soft/70">
+          <span class="w-1.5 h-1.5 rounded-full bg-clay"></span>
+          <span class="text-[11px] uppercase tracking-[0.18em] font-medium text-clay-deep">Private Record</span>
+        </div>
+
+        <h1 class="reveal in mt-6 text-ink" style="--i:1">
+          <span class="block font-display text-[15vw] sm:text-[7.5rem] lg:text-[8.5rem] leading-[0.85] tracking-tight" data-baby-name>똘망</span>
+          <span class="block mt-3 text-3xl sm:text-4xl lg:text-[2.75rem] font-bold leading-snug tracking-tight">이가 오고 있습니다</span>
+        </h1>
+
+        <p class="reveal in mt-7 max-w-[42ch] text-base sm:text-lg text-ink-soft leading-relaxed" style="--i:2" data-subtitle>
+          우리에게 온 가장 작고 소중한 소식
+        </p>
+
+        <div class="reveal in mt-10 flex flex-wrap items-center gap-3" style="--i:3">
+          <a href="#timeline" class="group inline-flex items-center gap-3 rounded-full bg-ink pl-8 pr-2 py-2 text-cream-50 ease-spring hover:scale-[1.02] active:scale-[.98] shadow-[0_18px_40px_-20px_rgba(43,38,33,.8)]">
+            <span class="text-[15px] font-medium">열 달의 기록 보기</span>
+            <span class="grid place-items-center w-11 h-11 rounded-full bg-cream-50/15">
+              <iconify-icon icon="solar:arrow-right-linear" class="text-lg ease-spring group-hover:translate-x-1"></iconify-icon>
+            </span>
+          </a>
+          <a href="#growth" class="inline-flex items-center gap-2 rounded-full bg-cream-50 ring-1 ring-cream-300 px-6 py-4 text-[15px] font-medium text-ink-soft ease-spring hover:ring-clay-soft hover:text-ink hover:scale-[1.02] active:scale-[.98]">
+            <iconify-icon icon="solar:magnifer-bold-duotone" class="text-clay text-lg"></iconify-icon>
+            지금 이만큼 자랐어요
+          </a>
+        </div>
+
+        <p class="reveal in mt-8 flex items-center gap-2 text-[13px] text-ink-mute" style="--i:4">
+          <iconify-icon icon="solar:lock-keyhole-minimalistic-bold-duotone" class="text-base"></iconify-icon>
+          링크를 아는 가족만 볼 수 있는 페이지입니다
+        </p>
+      </div>
+
+      <!-- 우 : 자궁 일러스트 + D-day -->
+      <div class="lg:col-span-6 xl:col-span-7 relative">
+        <div class="relative mx-auto max-w-[34rem]">
+
+          <div class="reveal in relative rounded-[2.5rem] bg-cream-100/60 ring-1 ring-cream-300/80 p-2 backdrop-blur-sm shadow-[0_40px_90px_-45px_rgba(120,90,70,.55)]" style="--i:2">
+            <div class="relative rounded-[2.1rem] bg-gradient-to-b from-cream-50 to-cream-100 overflow-hidden shadow-[inset_0_1px_1px_rgba(255,255,255,.9)]">
+
+              <img data-hero-illust src="media/illust/w12.png" alt="엄마 배 속의 똘망이 일러스트"
+                   class="w-full h-auto float-slow select-none" decoding="async">
+
+              <!-- 주수 배지 -->
+              <div class="absolute top-5 left-5 rounded-full bg-cream-50/85 backdrop-blur-md ring-1 ring-cream-300 px-4 py-2 shadow-[0_10px_24px_-14px_rgba(120,90,70,.6)]">
+                <div class="text-[10px] uppercase tracking-[0.16em] text-ink-mute">지금</div>
+                <div class="font-display text-2xl leading-none mt-0.5 text-ink" data-week-badge>—</div>
+              </div>
+
+              <!-- 심박 -->
+              <div class="absolute top-5 right-5 flex items-center gap-2 rounded-full bg-cream-50/85 backdrop-blur-md ring-1 ring-cream-300 px-3.5 py-2 shadow-[0_10px_24px_-14px_rgba(120,90,70,.6)]">
+                <iconify-icon icon="solar:heart-bold" class="text-clay text-base beat"></iconify-icon>
+                <span class="text-[12px] font-medium text-ink-soft">두근두근</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 젤리곰 미니 플레이어 -->
+          <figure class="reveal in absolute -bottom-12 -right-2 sm:-right-8 w-44 sm:w-56 rounded-[1.4rem] bg-cream-50 p-1.5 ring-1 ring-cream-300 shadow-[0_28px_55px_-28px_rgba(120,90,70,.75)]" style="--i:5" data-highlight hidden>
+            <div class="relative overflow-hidden rounded-[1.05rem] bg-ink/90" data-hl-stage style="aspect-ratio:16/9">
+              <video data-hl-video class="absolute" muted playsinline loop preload="metadata" aria-label="9주 3일 초음파"></video>
+            </div>
+            <figcaption class="flex items-center gap-1.5 px-2 pt-2 pb-1">
+              <span class="w-1.5 h-1.5 rounded-full bg-clay animate-pulse"></span>
+              <span class="text-[11px] font-medium text-ink" data-hl-caption></span>
+              <span class="ml-auto text-[10px] text-ink-mute" data-hl-label></span>
+            </figcaption>
+          </figure>
+
+          <!-- D-day 카드 -->
+          <div class="reveal in float absolute -bottom-6 -left-2 sm:left-4 rounded-[1.6rem] bg-ink p-1.5 shadow-[0_30px_60px_-30px_rgba(43,38,33,.9)]" style="--i:4">
+            <div class="rounded-[1.25rem] bg-ink px-6 py-4 ring-1 ring-white/10 shadow-[inset_0_1px_0_rgba(255,255,255,.12)]">
+              <div class="text-[10px] uppercase tracking-[0.2em] text-cream-300/70">Due 2027.02.23</div>
+              <div class="mt-1 flex items-baseline gap-1.5">
+                <span class="font-display text-4xl leading-none text-cream-50" data-dday>D-—</span>
+                <span class="text-[13px] text-cream-300/80">남았어요</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════════════
+     현황 스트립 — 얇은 메트릭 바
+     ══════════════════════════════════════════════════════════════ -->
+<section class="relative border-y border-cream-200 bg-cream-100/50">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid grid-cols-2 lg:grid-cols-4 divide-x divide-y lg:divide-y-0 divide-cream-200">
+      <div class="reveal px-2 sm:px-6 py-8 lg:py-10" style="--i:0">
+        <div class="flex items-center gap-2 text-ink-mute"><iconify-icon icon="solar:calendar-bold-duotone" class="text-clay text-base"></iconify-icon><span class="text-[11px] uppercase tracking-[0.15em]">임신 주수</span></div>
+        <div class="mt-3 font-display text-3xl sm:text-4xl leading-none text-ink" data-stat-week>—</div>
+      </div>
+      <div class="reveal px-2 sm:px-6 py-8 lg:py-10" style="--i:1">
+        <div class="flex items-center gap-2 text-ink-mute"><iconify-icon icon="solar:clock-circle-bold-duotone" class="text-clay text-base"></iconify-icon><span class="text-[11px] uppercase tracking-[0.15em]">만나기까지</span></div>
+        <div class="mt-3 font-display text-3xl sm:text-4xl leading-none text-ink" data-stat-dday>—</div>
+      </div>
+      <div class="reveal px-2 sm:px-6 py-8 lg:py-10" style="--i:2">
+        <div class="flex items-center gap-2 text-ink-mute"><iconify-icon icon="solar:ruler-cross-pen-bold-duotone" class="text-clay text-base"></iconify-icon><span class="text-[11px] uppercase tracking-[0.15em]">지금 크기</span></div>
+        <div class="mt-3 font-display text-3xl sm:text-4xl leading-none text-ink" data-stat-size>—</div>
+      </div>
+      <div class="reveal px-2 sm:px-6 py-8 lg:py-10" style="--i:3">
+        <div class="flex items-center gap-2 text-ink-mute"><iconify-icon icon="solar:stethoscope-bold-duotone" class="text-clay text-base"></iconify-icon><span class="text-[11px] uppercase tracking-[0.15em]">다음 검진</span></div>
+        <div class="mt-3 font-display text-3xl sm:text-4xl leading-none text-ink" data-stat-next>—</div>
+      </div>
+    </div>
+
+    <!-- 진행 바 -->
+    <div class="pb-10">
+      <div class="flex items-center justify-between text-[11px] text-ink-mute mb-2">
+        <span>임신 확인</span><span data-progress-label>—</span><span>출산</span>
+      </div>
+      <div class="relative h-2 rounded-full bg-cream-200 overflow-hidden">
+        <div class="absolute inset-y-0 left-0 rounded-full bg-gradient-to-r from-clay-soft to-clay ease-spring" style="width:0%" data-progress-bar></div>
+      </div>
+      <div class="mt-2 flex justify-between text-[11px] text-ink-mute">
+        <span>1분기</span><span>2분기</span><span>3분기</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════════════
+     성장 탐색기 — 좌 일러스트 / 우 정보 (인터랙티브)
+     ══════════════════════════════════════════════════════════════ -->
+<section id="growth" class="relative py-24 md:py-32 lg:py-40 overflow-hidden">
+  <div class="blob w-[26rem] h-[26rem] top-20 -left-32 bg-clay-wash"></div>
+
+  <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="max-w-2xl">
+      <span class="reveal inline-block rounded-full bg-sage-soft/70 px-3 py-1 text-[11px] uppercase tracking-[0.15em] font-medium text-sage">Week by week</span>
+      <h2 class="reveal mt-5 font-display text-4xl md:text-5xl lg:text-6xl leading-tight tracking-tight text-ink" style="--i:1">
+        이만큼 자랐어요
+      </h2>
+      <p class="reveal mt-5 text-base md:text-lg text-ink-soft leading-relaxed max-w-[52ch]" style="--i:2">
+        아래 손잡이를 움직이면 주수별로 똘망이가 어떻게 자라는지 볼 수 있습니다.
+      </p>
+    </div>
+
+    <div class="reveal mt-14 rounded-[2.5rem] bg-cream-100/70 ring-1 ring-cream-300/80 p-1.5 shadow-[0_50px_100px_-60px_rgba(120,90,70,.6)]" style="--i:3">
+      <div class="rounded-[2.1rem] bg-cream-50 shadow-[inset_0_1px_1px_rgba(255,255,255,.9)] overflow-hidden">
+        <div class="grid md:grid-cols-2">
+
+          <!-- 일러스트 -->
+          <div class="relative bg-gradient-to-br from-cream-100 to-clay-wash/70 p-8 sm:p-12 flex items-center justify-center min-h-[20rem]">
+            <div class="absolute inset-0 opacity-60">
+              <div class="blob w-64 h-64 top-6 left-6 bg-cream-50/70"></div>
+            </div>
+            <img data-week-illust src="media/illust/w12.png" alt="주수별 아기 일러스트"
+                 class="relative w-56 sm:w-72 h-auto float select-none rounded-[1.75rem] ring-1 ring-cream-200 shadow-[0_24px_50px_-28px_rgba(120,90,70,.55)]" decoding="async">
+            <div class="absolute bottom-6 left-6 rounded-full bg-cream-50/90 backdrop-blur-md ring-1 ring-cream-300 px-4 py-1.5 text-[12px] font-medium text-ink-soft" data-week-stage>—</div>
+          </div>
+
+          <!-- 정보 -->
+          <div class="p-8 sm:p-12 flex flex-col justify-center">
+            <div class="flex items-baseline gap-3">
+              <span class="font-display text-6xl sm:text-7xl leading-none text-ink" data-week-num>12</span>
+              <span class="text-xl text-ink-soft font-medium">주차</span>
+            </div>
+
+            <p class="mt-6 text-base sm:text-lg text-ink-soft leading-relaxed max-w-[40ch]" data-week-desc>—</p>
+
+            <div class="mt-8 grid grid-cols-3 gap-3">
+              <div class="rounded-2xl bg-cream-100 ring-1 ring-cream-200 px-4 py-4">
+                <div class="text-[10px] uppercase tracking-[0.14em] text-ink-mute">크기 비교</div>
+                <div class="mt-1.5 text-[15px] font-semibold text-ink" data-week-fruit>—</div>
+              </div>
+              <div class="rounded-2xl bg-cream-100 ring-1 ring-cream-200 px-4 py-4">
+                <div class="text-[10px] uppercase tracking-[0.14em] text-ink-mute">길이</div>
+                <div class="mt-1.5 text-[15px] font-semibold text-ink" data-week-len>—</div>
+              </div>
+              <div class="rounded-2xl bg-cream-100 ring-1 ring-cream-200 px-4 py-4">
+                <div class="text-[10px] uppercase tracking-[0.14em] text-ink-mute">몸무게</div>
+                <div class="mt-1.5 text-[15px] font-semibold text-ink" data-week-wt>—</div>
+              </div>
+            </div>
+
+            <div class="mt-10">
+              <input type="range" class="wk" min="5" max="40" step="1" value="12" data-week-range aria-label="임신 주수 선택">
+              <div class="mt-3 flex justify-between text-[11px] text-ink-mute">
+                <span>5주</span><span>20주</span><span>40주</span>
+              </div>
+              <button type="button" data-week-now class="mt-5 inline-flex items-center gap-2 rounded-full bg-cream-100 ring-1 ring-cream-300 px-5 py-2.5 text-[13px] font-medium text-ink-soft ease-spring hover:ring-clay-soft hover:text-ink hover:scale-[1.02] active:scale-[.98]">
+                <iconify-icon icon="solar:refresh-bold-duotone" class="text-clay text-base"></iconify-icon>
+                지금 주수로
+              </button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════════════
+     타임라인 — 지그재그
+     ══════════════════════════════════════════════════════════════ -->
+<section id="timeline" class="relative py-24 md:py-32 lg:py-40 bg-cream-100/60 border-y border-cream-200 overflow-hidden">
+  <div class="blob w-[30rem] h-[30rem] top-1/4 -right-40 bg-sage-soft/40"></div>
+
+  <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-16 md:mb-24">
+      <div class="max-w-2xl">
+        <span class="reveal inline-block rounded-full bg-clay-wash px-3 py-1 text-[11px] uppercase tracking-[0.15em] font-medium text-clay-deep">Timeline</span>
+        <h2 class="reveal mt-5 font-display text-4xl md:text-5xl lg:text-6xl leading-tight tracking-tight text-ink" style="--i:1">
+          하나도 빠짐없이
+        </h2>
+        <p class="reveal mt-5 text-base md:text-lg text-ink-soft leading-relaxed max-w-[52ch]" style="--i:2">
+          병원에 다녀온 날마다 남긴 초음파 사진과 영상, 그리고 그날의 마음입니다.
+        </p>
+      </div>
+      <div class="reveal flex gap-2 shrink-0" style="--i:3">
+        <button type="button" data-filter="all"  class="ease-spring rounded-full px-5 py-2.5 text-[13px] font-medium bg-ink text-cream-50">전체</button>
+        <button type="button" data-filter="done" class="ease-spring rounded-full px-5 py-2.5 text-[13px] font-medium bg-cream-50 ring-1 ring-cream-300 text-ink-soft hover:ring-clay-soft hover:text-ink">지난 기록</button>
+        <button type="button" data-filter="upcoming" class="ease-spring rounded-full px-5 py-2.5 text-[13px] font-medium bg-cream-50 ring-1 ring-cream-300 text-ink-soft hover:ring-clay-soft hover:text-ink">앞으로</button>
+      </div>
+    </div>
+
+    <!-- 세로 선 -->
+    <div class="relative">
+      <div class="absolute left-[19px] md:left-1/2 top-2 bottom-2 w-px bg-cream-300 md:-translate-x-px"
+           style="-webkit-mask-image:linear-gradient(to bottom,transparent,#000 3%,#000 97%,transparent);mask-image:linear-gradient(to bottom,transparent,#000 3%,#000 97%,transparent)"
+           aria-hidden="true"></div>
+      <ol class="space-y-10 md:space-y-16" data-timeline></ol>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════════════
+     갤러리 — 메이슨리
+     ══════════════════════════════════════════════════════════════ -->
+<section id="gallery" class="relative py-24 md:py-32 lg:py-40 overflow-hidden">
+  <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-5 mb-14">
+      <div>
+        <span class="reveal inline-block rounded-full bg-sage-soft/70 px-3 py-1 text-[11px] uppercase tracking-[0.15em] font-medium text-sage">Gallery</span>
+        <h2 class="reveal mt-5 font-display text-4xl md:text-5xl leading-tight tracking-tight text-ink" style="--i:1">
+          모아서 다시 보기
+        </h2>
+      </div>
+      <p class="reveal text-[15px] text-ink-mute max-w-[34ch]" style="--i:2">
+        사진을 누르면 크게 볼 수 있습니다. 좌우 화살표로 넘겨보세요.
+      </p>
+    </div>
+
+    <div class="masonry" data-gallery></div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════════════
+     가족의 한마디 — 어긋난 카드
+     ══════════════════════════════════════════════════════════════ -->
+<section class="relative py-24 md:py-32 bg-cream-100/60 border-y border-cream-200 overflow-hidden">
+  <div class="blob w-[24rem] h-[24rem] -bottom-20 left-1/4 bg-clay-wash"></div>
+  <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center max-w-xl mx-auto">
+      <span class="reveal inline-block rounded-full bg-clay-wash px-3 py-1 text-[11px] uppercase tracking-[0.15em] font-medium text-clay-deep">Family</span>
+      <h2 class="reveal mt-5 font-display text-4xl md:text-5xl leading-tight tracking-tight text-ink" style="--i:1">
+        기다리는 사람들
+      </h2>
+      <p class="reveal mt-4 text-[15px] text-ink-soft leading-relaxed" style="--i:2">
+        똘망이에게 한마디 남겨주세요.
+      </p>
+    </div>
+
+    <!-- 한마디 남기기 -->
+    <form class="reveal mt-10 mx-auto max-w-xl" data-msg-form style="--i:3">
+      <div class="rounded-[1.9rem] bg-cream-50 ring-1 ring-cream-200 p-1.5 shadow-[0_30px_60px_-42px_rgba(120,90,70,.55)]">
+        <div class="rounded-[1.55rem] bg-cream-50 shadow-[inset_0_1px_1px_rgba(255,255,255,.9)] p-5 sm:p-6">
+          <label class="block">
+            <span class="text-[11px] uppercase tracking-[0.15em] text-ink-mute">관계</span>
+            <input type="text" name="from" maxlength="12" required autocomplete="off"
+                   placeholder="할머니, 이모, 삼촌…"
+                   class="mt-2 w-full rounded-2xl bg-cream-100 ring-1 ring-cream-200 px-4 py-3 text-[15px] text-ink placeholder:text-ink-mute/60 ease-spring focus:outline-none focus:ring-2 focus:ring-clay-soft">
+          </label>
+          <label class="block mt-4">
+            <span class="text-[11px] uppercase tracking-[0.15em] text-ink-mute">한마디</span>
+            <textarea name="text" rows="3" maxlength="200" required
+                      placeholder="똘망아, 얼른 만나자."
+                      class="mt-2 w-full resize-none rounded-2xl bg-cream-100 ring-1 ring-cream-200 px-4 py-3 text-[15px] leading-relaxed text-ink placeholder:text-ink-mute/60 ease-spring focus:outline-none focus:ring-2 focus:ring-clay-soft"></textarea>
+          </label>
+          <div class="mt-4 flex items-center justify-between gap-3">
+            <span class="text-[11px] text-ink-mute" data-msg-count>0 / 200</span>
+            <button type="submit"
+                    class="group inline-flex items-center gap-2 rounded-full bg-ink pl-6 pr-2 py-2 text-cream-50 ease-spring hover:scale-[1.02] active:scale-[.98]">
+              <span class="text-[14px] font-medium">남기기</span>
+              <span class="grid place-items-center w-9 h-9 rounded-full bg-cream-50/15">
+                <iconify-icon icon="solar:arrow-right-linear" class="text-base ease-spring group-hover:translate-x-0.5"></iconify-icon>
+              </span>
+            </button>
+          </div>
+        </div>
+      </div>
+      <p class="mt-3 flex items-start gap-1.5 px-2 text-[12px] leading-relaxed text-ink-mute">
+        <iconify-icon icon="solar:info-circle-linear" class="text-sm mt-0.5 shrink-0"></iconify-icon>
+        <span>남긴 글은 <b class="font-semibold">이 기기에만 저장</b>됩니다. 다른 가족에게도 보이게 하려면 카드의 복사 버튼을 눌러 엄마·아빠에게 보내주세요.</span>
+      </p>
+    </form>
+
+    <div class="mt-14 grid sm:grid-cols-2 lg:grid-cols-3 gap-5 lg:gap-6" data-messages></div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════════════
+     편지 — 풀블리드
+     ══════════════════════════════════════════════════════════════ -->
+<section id="letter" class="relative py-28 md:py-40 bg-ink overflow-hidden">
+  <div class="blob w-[34rem] h-[34rem] -top-32 left-1/4 bg-clay/25"></div>
+  <div class="blob w-[26rem] h-[26rem] bottom-0 right-0 bg-sage/15"></div>
+
+  <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid lg:grid-cols-12 gap-14 items-center">
+      <div class="lg:col-span-5 order-2 lg:order-1">
+        <div class="relative mx-auto max-w-sm px-6">
+          <div class="rounded-[2rem] bg-cream-50/10 ring-1 ring-cream-50/15 p-2 shadow-[0_40px_80px_-40px_rgba(0,0,0,.8)]">
+            <img data-letter-illust src="media/illust/w36.png" alt="똘망이 일러스트"
+                 class="w-full h-auto rounded-[1.6rem] float-slow select-none" loading="lazy" decoding="async">
+          </div>
+          <svg viewBox="0 0 120 120" class="absolute -top-8 -right-1 w-20 h-20 opacity-50 float" aria-hidden="true"><use href="#ill-onesie"/></svg>
+          <svg viewBox="0 0 120 120" class="absolute -bottom-8 -left-3 w-16 h-16 opacity-40" aria-hidden="true"><use href="#ill-moon"/></svg>
+        </div>
+      </div>
+
+      <div class="lg:col-span-7 order-1 lg:order-2">
+        <span class="reveal inline-block rounded-full bg-cream-50/10 ring-1 ring-cream-50/15 px-3 py-1 text-[11px] uppercase tracking-[0.15em] font-medium text-cream-300">Letter</span>
+        <h2 class="reveal mt-6 font-display text-4xl md:text-5xl lg:text-6xl leading-tight tracking-tight text-cream-50" style="--i:1" data-letter-title>똘망이에게</h2>
+        <p class="reveal mt-8 text-lg md:text-xl text-cream-200/80 leading-relaxed max-w-[46ch]" style="--i:2" data-letter-body></p>
+
+        <div class="reveal mt-12 inline-flex items-center gap-4 rounded-[1.75rem] bg-cream-50/5 ring-1 ring-cream-50/10 p-1.5 shadow-[inset_0_1px_0_rgba(255,255,255,.12)]" style="--i:3">
+          <div class="flex items-center gap-4 rounded-[1.4rem] px-6 py-4">
+            <span class="grid place-items-center w-11 h-11 rounded-full bg-clay/20 ring-1 ring-clay/30">
+              <iconify-icon icon="solar:heart-bold" class="text-clay-soft text-xl beat"></iconify-icon>
+            </span>
+            <div>
+              <div class="text-[11px] uppercase tracking-[0.18em] text-cream-300/60">만나는 날까지</div>
+              <div class="font-display text-3xl leading-none text-cream-50 mt-1" data-dday>D-—</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ══════════════════════════════════════════════════════════════════
+     FOOTER
+     ══════════════════════════════════════════════════════════════ -->
+<footer class="py-14 bg-cream-50">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex flex-col sm:flex-row items-center justify-between gap-6">
+      <div class="flex items-center gap-3">
+        <span class="grid place-items-center w-9 h-9 rounded-full bg-clay-wash ring-1 ring-clay-soft">
+          <iconify-icon icon="solar:heart-bold-duotone" class="text-clay text-lg"></iconify-icon>
+        </span>
+        <div>
+          <div class="font-display text-lg leading-none text-ink">똘망이 기록장</div>
+          <div class="text-[12px] text-ink-mute mt-1" data-parents>엄마 · 아빠</div>
+        </div>
+      </div>
+      <nav class="flex items-center gap-1">
+        <a href="#growth"   class="ease-spring px-3 py-2 rounded-full text-[13px] text-ink-mute hover:text-ink hover:bg-cream-100">성장</a>
+        <a href="#timeline" class="ease-spring px-3 py-2 rounded-full text-[13px] text-ink-mute hover:text-ink hover:bg-cream-100">기록</a>
+        <a href="#gallery"  class="ease-spring px-3 py-2 rounded-full text-[13px] text-ink-mute hover:text-ink hover:bg-cream-100">사진</a>
+        <a href="#top"      class="ease-spring px-3 py-2 rounded-full text-[13px] text-ink-mute hover:text-ink hover:bg-cream-100">맨 위로</a>
+      </nav>
+      <p class="text-[12px] text-ink-mute">가족만 보는 페이지입니다</p>
+    </div>
+  </div>
+</footer>
+
+<!-- ══════════════════════════════════════════════════════════════════
+     라이트박스
+     ══════════════════════════════════════════════════════════════ -->
+<div data-lightbox class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-8" role="dialog" aria-modal="true" aria-label="사진 크게 보기">
+  <div class="absolute inset-0 bg-ink/85 backdrop-blur-xl" data-lb-close></div>
+
+  <button type="button" data-lb-close aria-label="닫기"
+    class="absolute top-5 right-5 z-10 grid place-items-center w-12 h-12 rounded-full bg-cream-50/10 ring-1 ring-cream-50/20 text-cream-50 ease-spring hover:bg-cream-50/20 hover:scale-[1.05] active:scale-[.95]">
+    <iconify-icon icon="solar:close-circle-linear" class="text-2xl"></iconify-icon>
+  </button>
+
+  <button type="button" data-lb-prev aria-label="이전"
+    class="absolute left-3 sm:left-8 z-10 grid place-items-center w-12 h-12 rounded-full bg-cream-50/10 ring-1 ring-cream-50/20 text-cream-50 ease-spring hover:bg-cream-50/20 hover:-translate-x-0.5 active:scale-[.95]">
+    <iconify-icon icon="solar:alt-arrow-left-linear" class="text-2xl"></iconify-icon>
+  </button>
+  <button type="button" data-lb-next aria-label="다음"
+    class="absolute right-3 sm:right-8 z-10 grid place-items-center w-12 h-12 rounded-full bg-cream-50/10 ring-1 ring-cream-50/20 text-cream-50 ease-spring hover:bg-cream-50/20 hover:translate-x-0.5 active:scale-[.95]">
+    <iconify-icon icon="solar:alt-arrow-right-linear" class="text-2xl"></iconify-icon>
+  </button>
+
+  <figure class="relative max-w-5xl w-full">
+    <div class="rounded-[2rem] bg-cream-50/5 ring-1 ring-cream-50/15 p-1.5">
+      <div class="rounded-[1.7rem] overflow-hidden bg-ink/60 grid place-items-center min-h-[40vh]" data-lb-stage></div>
+    </div>
+    <figcaption class="mt-5 text-center">
+      <div class="text-cream-50 text-[15px] font-medium" data-lb-caption></div>
+      <div class="text-cream-300/60 text-[12px] mt-1" data-lb-meta></div>
+    </figcaption>
+  </figure>
+</div>
+
+<script src="assets/data.js"></script>
+<script>
+(function () {
+  "use strict";
+
+  var D = window.PREGNANCY_DATA;
+  var MS_DAY = 86400000;
+
+  /* ────────────────────────────────────────────────────────────
+     주수별 성장 정보
+     ──────────────────────────────────────────────────────────── */
+  var WEEKS = [
+    { w:5,  fruit:"참깨",        len:"0.2 cm", wt:"—",       stage:"아기집이 자리를 잡는 시기",
+      desc:"아직 눈으로 확인하기도 어려운 크기입니다. 그래도 이 안에서 심장이 될 자리가 만들어지고 있어요." },
+    { w:6,  fruit:"완두콩",      len:"0.4 cm", wt:"—",       stage:"심장이 뛰기 시작",
+      desc:"초음파에서 작은 깜빡임이 보이기 시작합니다. 아직 팔다리는 없고 동그란 몸통뿐이에요." },
+    { w:7,  fruit:"블루베리",    len:"1.2 cm", wt:"—",       stage:"팔다리 싹이 돋는 시기",
+      desc:"머리가 몸통보다 훨씬 큽니다. 팔다리가 될 작은 돌기가 생기고, 뇌가 빠르게 자라고 있어요." },
+    { w:8,  fruit:"강낭콩",      len:"1.6 cm", wt:"1 g",     stage:"사람 모양이 잡히기 시작",
+      desc:"손가락과 발가락이 물갈퀴처럼 붙어 있는 상태로 생겨납니다. 심장은 어른의 두 배 속도로 뜁니다." },
+    { w:9,  fruit:"포도",        len:"2.3 cm", wt:"2 g",     stage:"꼬리가 사라지는 시기",
+      desc:"이제 배아가 아니라 태아라고 부릅니다. 눈꺼풀이 생기고 코끝이 만들어지기 시작해요." },
+    { w:10, fruit:"금귤",        len:"3.1 cm", wt:"4 g",     stage:"손가락 발가락이 나뉘는 시기",
+      desc:"작은 관절이 생겨서 팔을 굽히고 발을 찰 수 있습니다. 아직 엄마는 그 움직임을 느끼지 못해요." },
+    { w:11, fruit:"무화과",      len:"4.1 cm", wt:"7 g",     stage:"몸이 쭉 펴지는 시기",
+      desc:"머리와 몸의 비율이 조금씩 균형을 찾아갑니다. 손톱이 만들어지기 시작해요." },
+    { w:12, fruit:"라임",        len:"5.4 cm", wt:"14 g",    stage:"1분기의 마지막 주",
+      desc:"몸의 주요 기관이 거의 다 자리를 잡았습니다. 이제부터는 크게 자라는 일만 남았어요." },
+    { w:13, fruit:"레몬",        len:"7.4 cm", wt:"23 g",    stage:"안정기에 들어서는 시기",
+      desc:"지문이 생기고 성대가 만들어집니다. 입덧이 조금씩 가라앉기 시작하는 시기이기도 해요." },
+    { w:14, fruit:"복숭아",      len:"8.7 cm", wt:"43 g",    stage:"표정이 생기는 시기",
+      desc:"얼굴 근육이 발달해서 찡그리거나 입을 오물거릴 수 있습니다. 솜털이 온몸을 덮어요." },
+    { w:16, fruit:"아보카도",    len:"11.6 cm", wt:"100 g",  stage:"소리를 듣기 시작",
+      desc:"작은 뼈들이 단단해지고 목을 가눌 수 있게 됩니다. 성별을 확인할 수 있는 시기예요." },
+    { w:18, fruit:"피망",        len:"14.2 cm", wt:"190 g",  stage:"하품하고 기지개 켜는 시기",
+      desc:"귀가 제자리를 찾아 엄마 목소리를 듣습니다. 첫 태동을 느끼는 분들도 있어요." },
+    { w:20, fruit:"바나나",      len:"25.6 cm", wt:"300 g",  stage:"딱 절반을 지나는 주",
+      desc:"정밀 초음파로 온몸을 자세히 살펴보는 시기입니다. 이제 길이는 머리부터 발끝까지 잽니다." },
+    { w:22, fruit:"파파야",      len:"27.8 cm", wt:"430 g",  stage:"눈썹과 속눈썹이 생기는 시기",
+      desc:"입술 윤곽이 또렷해지고 눈은 아직 감고 있지만 다 만들어졌습니다. 태동이 뚜렷해져요." },
+    { w:24, fruit:"옥수수",      len:"30.0 cm", wt:"600 g",  stage:"폐가 준비를 시작",
+      desc:"피부는 아직 주름져 있지만 살이 붙기 시작합니다. 밖의 큰 소리에 반응하기도 해요." },
+    { w:26, fruit:"대파",        len:"35.6 cm", wt:"760 g",  stage:"눈을 뜨기 직전",
+      desc:"규칙적인 수면 주기가 생깁니다. 자는 시간과 활발한 시간이 나뉘기 시작해요." },
+    { w:28, fruit:"가지",        len:"37.6 cm", wt:"1,005 g", stage:"3분기의 시작",
+      desc:"드디어 눈을 뜹니다. 꿈을 꾸는 것으로 알려진 렘수면도 이 무렵부터 관찰돼요." },
+    { w:30, fruit:"양배추",      len:"39.9 cm", wt:"1,319 g", stage:"살이 통통하게 오르는 시기",
+      desc:"주름졌던 피부가 펴지고 팔다리가 통통해집니다. 입체 초음파로 얼굴을 보기 좋은 때예요." },
+    { w:32, fruit:"코코넛",      len:"42.4 cm", wt:"1,702 g", stage:"자리를 잡아가는 시기",
+      desc:"대부분 머리를 아래로 돌립니다. 발차기가 제법 세져서 배 겉으로도 보여요." },
+    { w:34, fruit:"파인애플",    len:"45.0 cm", wt:"2,146 g", stage:"폐가 거의 완성",
+      desc:"손톱이 손가락 끝까지 자랐습니다. 이 시기에 태어나도 대부분 잘 자랍니다." },
+    { w:36, fruit:"로메인 상추",  len:"47.4 cm", wt:"2,622 g", stage:"만삭을 준비하는 시기",
+      desc:"자궁이 좁아져 움직임이 크지 않고 대신 묵직해집니다. 언제 나와도 이상하지 않아요." },
+    { w:38, fruit:"단호박",      len:"49.8 cm", wt:"3,083 g", stage:"언제든 만날 수 있는 시기",
+      desc:"솜털이 거의 빠지고 피부가 매끈해집니다. 이제 정말 아기의 모습입니다." },
+    { w:40, fruit:"작은 수박",    len:"51.2 cm", wt:"3,462 g", stage:"드디어 만나는 주",
+      desc:"열 달을 꽉 채웠습니다. 품에 안기까지 이제 정말 얼마 남지 않았어요." }
+  ];
+
+  function weekInfo(w) {
+    var pick = WEEKS[0];
+    for (var i = 0; i < WEEKS.length; i++) if (WEEKS[i].w <= w) pick = WEEKS[i];
+    return pick;
+  }
+  /* 주차별 아기 일러스트 (media/illust) — 가장 가까운 주차 그림을 씁니다 */
+  function illustFor(w) {
+    var steps = [[6, "04"], [10, "08"], [14, "12"], [18, "16"], [22, "20"],
+                 [26, "24"], [30, "28"], [34, "32"]];
+    for (var i = 0; i < steps.length; i++) if (w <= steps[i][0]) return "media/illust/w" + steps[i][1] + ".png";
+    return "media/illust/w36.png";
+  }
+
+  /* ────────────────────────────────────────────────────────────
+     날짜 계산
+     ──────────────────────────────────────────────────────────── */
+  function parseDate(s) { var p = s.split("-"); return new Date(+p[0], +p[1] - 1, +p[2]); }
+  function today() { var t = new Date(); return new Date(t.getFullYear(), t.getMonth(), t.getDate()); }
+
+  var due = parseDate(D.dueDate);
+  var lmp = new Date(due.getTime() - 280 * MS_DAY);
+
+  function gestation(at) {
+    var days = Math.floor((at - lmp) / MS_DAY);
+    if (days < 0) days = 0;
+    if (days > 294) days = 294;
+    return { days: days, w: Math.floor(days / 7), d: days % 7 };
+  }
+  function gestLabel(at) { var g = gestation(at); return g.w + "주 " + g.d + "일"; }
+
+  var now = today();
+  var g = gestation(now);
+  var dday = Math.round((due - now) / MS_DAY);
+
+  function fmtDate(s) {
+    var d = parseDate(s);
+    var wd = ["일","월","화","수","목","금","토"][d.getDay()];
+    return d.getFullYear() + "." + String(d.getMonth()+1).padStart(2,"0") + "." + String(d.getDate()).padStart(2,"0") + " (" + wd + ")";
+  }
+  function fmtShort(s) {
+    var d = parseDate(s);
+    return (d.getMonth()+1) + "월 " + d.getDate() + "일";
+  }
+
+  /* ────────────────────────────────────────────────────────────
+     헤드라인 · 통계
+     ──────────────────────────────────────────────────────────── */
+  function setAll(sel, val) {
+    var n = document.querySelectorAll(sel);
+    for (var i = 0; i < n.length; i++) n[i].textContent = val;
+  }
+
+  setAll("[data-baby-name]", D.babyName);
+  setAll("[data-subtitle]", D.subtitle);
+  setAll("[data-parents]", D.parents);
+  setAll("[data-dday]", dday > 0 ? "D-" + dday : (dday === 0 ? "D-DAY" : "D+" + Math.abs(dday)));
+  setAll("[data-week-badge]", g.w + "주 " + g.d + "일");
+  setAll("[data-stat-week]", g.w + "주 " + g.d + "일");
+  setAll("[data-stat-dday]", dday > 0 ? dday + "일" : "오늘");
+  setAll("[data-stat-size]", weekInfo(g.w).fruit + " 만큼");
+
+  /* 히어로 일러스트도 지금 주수에 맞춥니다 */
+  var heroIll = document.querySelector("[data-hero-illust]");
+  if (heroIll) heroIll.src = illustFor(g.w);
+
+  var nextVisit = null;
+  for (var i = 0; i < D.entries.length; i++) {
+    var e = D.entries[i];
+    if (parseDate(e.date) >= now) { nextVisit = e; break; }
+  }
+  setAll("[data-stat-next]", nextVisit ? fmtShort(nextVisit.date) : "—");
+
+  var pct = Math.max(0, Math.min(100, (g.days / 280) * 100));
+  var bar = document.querySelector("[data-progress-bar]");
+  setTimeout(function () { if (bar) bar.style.width = pct.toFixed(1) + "%"; }, 400);
+  setAll("[data-progress-label]", Math.round(pct) + "% 지났어요");
+
+  document.querySelector("[data-letter-title]").textContent = D.letter.title;
+  document.querySelector("[data-letter-body]").textContent  = D.letter.body;
+
+  /* ────────────────────────────────────────────────────────────
+     주수 탐색기
+     ──────────────────────────────────────────────────────────── */
+  var range   = document.querySelector("[data-week-range]");
+  var wNum    = document.querySelector("[data-week-num]");
+  var wDesc   = document.querySelector("[data-week-desc]");
+  var wFruit  = document.querySelector("[data-week-fruit]");
+  var wLen    = document.querySelector("[data-week-len]");
+  var wWt     = document.querySelector("[data-week-wt]");
+  var wStage  = document.querySelector("[data-week-stage]");
+  var wIll    = document.querySelector("[data-week-illust]");
+
+  function paintWeek(w) {
+    var info = weekInfo(w);
+    wNum.textContent   = w;
+    wDesc.textContent  = info.desc;
+    wFruit.textContent = info.fruit;
+    wLen.textContent   = info.len;
+    wWt.textContent    = info.wt;
+    wStage.textContent = info.stage;
+    wIll.src = illustFor(w);
+  }
+
+  var startWeek = Math.min(40, Math.max(5, g.w));
+  range.value = startWeek;
+  paintWeek(startWeek);
+  range.addEventListener("input", function () { paintWeek(+range.value); });
+  document.querySelector("[data-week-now]").addEventListener("click", function () {
+    range.value = startWeek; paintWeek(startWeek);
+  });
+
+  /* ────────────────────────────────────────────────────────────
+     미디어 렌더링 (+ 파일 없을 때 일러스트 대체)
+     ──────────────────────────────────────────────────────────── */
+  var ICONS = {
+    test:  "solar:star-bold-duotone",
+    gift:  "solar:gift-bold-duotone",
+    sono:  "solar:magnifer-bold-duotone",
+    heart: "solar:heart-pulse-bold-duotone",
+    move:  "solar:hearts-bold-duotone",
+    check: "solar:check-circle-bold-duotone",
+    scan:  "solar:camera-bold-duotone",
+    baby:  "solar:moon-stars-bold-duotone"
+  };
+  var PLACEHOLDER_ILL = ["media/illust/w08.png", "media/illust/w12.png", "media/illust/w20.png",
+                         "media/illust/w28.png", "media/illust/w36.png", "media/illust/w16.png"];
+
+  /* 라이트박스에서 쓸 전체 미디어 목록 */
+  var FLAT = [];
+  D.entries.forEach(function (e) {
+    (e.media || []).forEach(function (m) {
+      FLAT.push({ type: m.type, src: m.src, masks: m.masks, caption: m.caption || e.title, meta: fmtDate(e.date) + " · " + e.title, entry: e });
+    });
+  });
+
+  function placeholderMarkup(seed, label) {
+    var ill = PLACEHOLDER_ILL[seed % PLACEHOLDER_ILL.length];
+    return '<div class="w-full h-full min-h-[12rem] grid place-items-center bg-gradient-to-br from-cream-100 to-clay-wash">' +
+             '<div class="text-center px-4 py-8">' +
+               '<img src="' + ill + '" alt="" class="w-24 h-24 mx-auto object-contain opacity-90" loading="lazy" decoding="async">' +
+               '<div class="mt-3 text-[12px] text-ink-mute">' + label + '</div>' +
+             '</div>' +
+           '</div>';
+  }
+
+  /* 파일이 없으면 일러스트로 교체 */
+  function showPlaceholder(holder, seed, label) {
+    if (holder.dataset.fallen) return;
+    holder.dataset.fallen = "1";
+    holder.innerHTML = placeholderMarkup(seed, label);
+    holder.removeAttribute("data-lb-index");
+    holder.classList.remove("cursor-zoom-in");
+  }
+
+  function attachFallback(el, holder, seed, label) {
+    el.addEventListener("error", function () { showPlaceholder(holder, seed, label); });
+
+    /* 동영상은 파일이 없어도 error 가 늦게 뜨거나 아예 안 뜰 수 있어 상태를 직접 확인합니다 */
+    if (el.tagName === "VIDEO") {
+      var tries = 0;
+      var probe = setInterval(function () {
+        tries++;
+        if (el.readyState > 0) { clearInterval(probe); return; }
+        if (el.error || el.networkState === 3 || tries >= 4) {
+          clearInterval(probe);
+          showPlaceholder(holder, seed, label);
+        }
+      }, 2500);
+    }
+  }
+
+  /* 기기 화면에 찍힌 병원명·환자정보를 덮는 가림막 (영상 크기의 % 기준) */
+  function applyMasks(box, masks) {
+    if (!masks || !masks.length) return;
+    masks.forEach(function (k) {
+      var s = document.createElement("span");
+      s.className = "absolute bg-[#0a0a0c] pointer-events-none";
+      s.style.left = k.x + "%"; s.style.top = k.y + "%";
+      s.style.width = k.w + "%"; s.style.height = k.h + "%";
+      box.appendChild(s);
+    });
+  }
+
+  function mediaTile(m, flatIndex, seed, tall) {
+    var holder = document.createElement("div");
+    /* 영상은 16:9 그대로 두어야 가림막 위치가 어긋나지 않습니다 */
+    var ratio = m.type === "video" ? "aspect-video" : (tall ? "aspect-[3/4]" : "aspect-[4/3]");
+    holder.className = "group relative overflow-hidden rounded-2xl bg-cream-100 ring-1 ring-cream-200 cursor-zoom-in ease-spring hover:ring-clay-soft " + ratio;
+    holder.setAttribute("data-lb-index", flatIndex);
+
+    if (m.type === "video") {
+      var v = document.createElement("video");
+      v.src = m.src; v.muted = true; v.playsInline = true; v.preload = "metadata";
+      v.className = "w-full h-full object-cover";
+      holder.appendChild(v);
+      applyMasks(holder, m.masks);
+      var badge = document.createElement("div");
+      badge.className = "absolute inset-0 grid place-items-center pointer-events-none";
+      badge.innerHTML = '<span class="grid place-items-center w-14 h-14 rounded-full bg-cream-50/80 backdrop-blur-md ring-1 ring-cream-50 shadow-[0_10px_30px_-12px_rgba(43,38,33,.7)]">' +
+                        '<iconify-icon icon="solar:play-bold" class="text-clay text-2xl"></iconify-icon></span>';
+      holder.appendChild(badge);
+      attachFallback(v, holder, seed, "영상을 media 폴더에 넣어주세요");
+    } else {
+      var img = document.createElement("img");
+      img.src = m.src; img.alt = m.caption || "초음파 사진";
+      img.loading = "lazy"; img.decoding = "async";
+      img.className = "w-full h-full object-cover ease-spring group-hover:scale-[1.03]";
+      holder.appendChild(img);
+      attachFallback(img, holder, seed, "사진을 media 폴더에 넣어주세요");
+    }
+
+    var cap = document.createElement("div");
+    cap.className = "absolute inset-x-0 bottom-0 p-3 bg-gradient-to-t from-ink/70 to-transparent opacity-0 ease-spring group-hover:opacity-100";
+    cap.innerHTML = '<span class="text-[12px] font-medium text-cream-50">' + (m.caption || "") + '</span>';
+    holder.appendChild(cap);
+
+    return holder;
+  }
+
+  /* ────────────────────────────────────────────────────────────
+     타임라인
+     ──────────────────────────────────────────────────────────── */
+  var tl = document.querySelector("[data-timeline]");
+  var flatCursor = 0;
+
+  D.entries.forEach(function (e, idx) {
+    var left = idx % 2 === 0;
+    var upcoming = e.status === "upcoming";
+
+    var li = document.createElement("li");
+    li.className = "reveal relative md:grid md:grid-cols-2 md:gap-12 items-start";
+    li.style.setProperty("--i", String(idx % 3));
+    li.setAttribute("data-status", e.status);
+
+    /* 점 */
+    var dot = document.createElement("span");
+    dot.className = "absolute left-[13px] md:left-1/2 top-6 md:-translate-x-1/2 z-10 grid place-items-center w-3.5 h-3.5 rounded-full " +
+      (upcoming ? "bg-cream-50 ring-2 ring-cream-300" : "bg-clay ring-4 ring-cream-100");
+    li.appendChild(dot);
+
+    /* 카드 */
+    var card = document.createElement("div");
+    card.className = "ml-12 md:ml-0 " + (left ? "md:col-start-1 md:text-right" : "md:col-start-2");
+
+    var shell = document.createElement("div");
+    shell.className = "rounded-[2rem] p-1.5 ease-spring " +
+      (upcoming
+        ? "bg-cream-50/60 ring-1 ring-dashed ring-cream-300 hover:ring-clay-soft"
+        : "bg-cream-50 ring-1 ring-cream-200 shadow-[0_30px_60px_-40px_rgba(120,90,70,.55)] hover:shadow-[0_40px_80px_-40px_rgba(120,90,70,.65)] hover:-translate-y-0.5");
+
+    var inner = document.createElement("div");
+    inner.className = "rounded-[1.65rem] " + (upcoming ? "bg-transparent" : "bg-cream-50 shadow-[inset_0_1px_1px_rgba(255,255,255,.9)]") + " p-6 sm:p-7";
+
+    /* 헤더 */
+    var head = document.createElement("div");
+    head.className = "flex items-start gap-3 " + (left ? "md:flex-row-reverse md:text-right" : "");
+    head.innerHTML =
+      '<span class="shrink-0 grid place-items-center w-11 h-11 rounded-full ' + (upcoming ? "bg-cream-100 ring-1 ring-cream-200" : "bg-clay-wash ring-1 ring-clay-soft/70") + '">' +
+        '<iconify-icon icon="' + (ICONS[e.icon] || ICONS.sono) + '" class="' + (upcoming ? "text-ink-mute" : "text-clay") + ' text-xl"></iconify-icon>' +
+      '</span>' +
+      '<div class="min-w-0">' +
+        '<div class="flex flex-wrap items-center gap-2 ' + (left ? "md:justify-end" : "") + '">' +
+          '<span class="text-[12px] font-medium tracking-wide ' + (upcoming ? "text-ink-mute" : "text-clay-deep") + '">' + fmtDate(e.date) + '</span>' +
+          '<span class="w-1 h-1 rounded-full bg-cream-300"></span>' +
+          '<span class="text-[12px] text-ink-mute">' + gestLabel(parseDate(e.date)) + '</span>' +
+          (upcoming ? '<span class="rounded-full bg-cream-100 px-2.5 py-0.5 text-[11px] text-ink-mute ring-1 ring-cream-200">예정</span>' : '') +
+        '</div>' +
+        '<h3 class="mt-2 text-xl sm:text-2xl font-bold leading-snug tracking-tight ' + (upcoming ? "text-ink-soft" : "text-ink") + '">' + e.title + '</h3>' +
+        '<div class="mt-1 text-[13px] text-ink-mute">' + (e.place || "") + '</div>' +
+      '</div>';
+    inner.appendChild(head);
+
+    /* 메모 */
+    if (e.note) {
+      var p = document.createElement("p");
+      p.className = "mt-5 text-[15px] leading-relaxed text-ink-soft max-w-[46ch] " + (left ? "md:ml-auto" : "");
+      p.textContent = e.note;
+      inner.appendChild(p);
+    }
+
+    /* 계측치 */
+    if (e.tags && e.tags.length) {
+      var tagWrap = document.createElement("div");
+      tagWrap.className = "mt-5 flex flex-wrap gap-2 " + (left ? "md:justify-end" : "");
+      e.tags.forEach(function (t) {
+        var chip = document.createElement("span");
+        chip.className = "inline-flex items-baseline gap-1.5 rounded-full bg-cream-100 ring-1 ring-cream-200 px-3.5 py-1.5";
+        chip.innerHTML = '<span class="text-[11px] text-ink-mute">' + t.k + '</span><span class="text-[13px] font-semibold text-ink">' + t.v + '</span>';
+        tagWrap.appendChild(chip);
+      });
+      inner.appendChild(tagWrap);
+    }
+
+    /* 미디어 */
+    if (e.media && e.media.length) {
+      var grid = document.createElement("div");
+      grid.className = "mt-6 grid gap-3 " + (e.media.length > 1 ? "grid-cols-2" : "grid-cols-1");
+      e.media.forEach(function (m) {
+        grid.appendChild(mediaTile(m, flatCursor, flatCursor + idx, false));
+        flatCursor++;
+      });
+      inner.appendChild(grid);
+    }
+
+    shell.appendChild(inner);
+    card.appendChild(shell);
+    li.appendChild(card);
+    tl.appendChild(li);
+  });
+
+  /* 필터 */
+  var filterBtns = document.querySelectorAll("[data-filter]");
+  filterBtns.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var f = btn.getAttribute("data-filter");
+      filterBtns.forEach(function (b) {
+        b.className = "ease-spring rounded-full px-5 py-2.5 text-[13px] font-medium " +
+          (b === btn ? "bg-ink text-cream-50" : "bg-cream-50 ring-1 ring-cream-300 text-ink-soft hover:ring-clay-soft hover:text-ink");
+      });
+      tl.querySelectorAll("li").forEach(function (li) {
+        var show = f === "all" || li.getAttribute("data-status") === f;
+        li.style.display = show ? "" : "none";
+      });
+    });
+  });
+
+  /* ────────────────────────────────────────────────────────────
+     갤러리
+     ──────────────────────────────────────────────────────────── */
+  var gal = document.querySelector("[data-gallery]");
+  if (FLAT.length === 0) {
+    gal.innerHTML = '<p class="text-ink-mute text-[15px]">아직 등록된 사진이 없습니다.</p>';
+  } else {
+    FLAT.forEach(function (m, i) {
+      var wrap = document.createElement("figure");
+      wrap.className = "reveal";
+      wrap.style.setProperty("--i", String(i % 4));
+
+      var shell = document.createElement("div");
+      shell.className = "rounded-[1.75rem] bg-cream-100/70 ring-1 ring-cream-200 p-1.5 ease-spring hover:ring-clay-soft hover:-translate-y-1";
+
+      shell.appendChild(mediaTile(m, i, i, i % 3 === 1));
+
+      var cap = document.createElement("figcaption");
+      cap.className = "px-4 pt-3 pb-2";
+      cap.innerHTML = '<div class="text-[13px] font-medium text-ink">' + (m.caption || "") + '</div>' +
+                      '<div class="text-[11px] text-ink-mute mt-0.5">' + m.meta + '</div>';
+      shell.appendChild(cap);
+
+      wrap.appendChild(shell);
+      gal.appendChild(wrap);
+    });
+  }
+
+  /* ────────────────────────────────────────────────────────────
+     가족의 한마디
+     ──────────────────────────────────────────────────────────── */
+  var msgWrap = document.querySelector("[data-messages]");
+  var MSG_KEY = "ddolmang.messages.v1";
+
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, function (ch) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch];
+    });
+  }
+
+  function loadMine() {
+    try { return JSON.parse(localStorage.getItem(MSG_KEY)) || []; }
+    catch (e) { return []; }
+  }
+  function saveMine(list) {
+    try { localStorage.setItem(MSG_KEY, JSON.stringify(list)); } catch (e) {}
+  }
+
+  function renderMessages() {
+    var mine = loadMine();
+    var all = mine.map(function (m) { return { from: m.from, text: m.text, id: m.id, mine: true }; })
+                  .concat(D.messages);
+    msgWrap.innerHTML = "";
+
+    all.forEach(function (m, i) {
+      var tilt = ["md:-rotate-1", "md:rotate-1", "md:rotate-0", "md:rotate-1", "md:-rotate-1", "md:rotate-0"][i % 6];
+      var lift = ["lg:mt-0", "lg:mt-8", "lg:mt-4", "lg:mt-6", "lg:mt-2", "lg:mt-10"][i % 6];
+
+      var card = document.createElement("div");
+      card.className = "reveal in " + lift;
+      card.style.setProperty("--i", String(i % 3));
+      card.innerHTML =
+        '<div class="ease-spring ' + tilt + ' hover:rotate-0 hover:-translate-y-1 rounded-[1.9rem] bg-cream-50 ring-1 ' +
+          (m.mine ? "ring-clay-soft" : "ring-cream-200") +
+          ' p-1.5 shadow-[0_30px_60px_-42px_rgba(120,90,70,.55)]">' +
+          '<div class="relative rounded-[1.55rem] bg-cream-50 shadow-[inset_0_1px_1px_rgba(255,255,255,.9)] p-6">' +
+            '<iconify-icon icon="solar:chat-round-line-bold-duotone" class="text-clay-soft text-2xl"></iconify-icon>' +
+            (m.mine
+              ? '<span class="absolute top-5 right-5 rounded-full bg-clay-wash px-2.5 py-0.5 text-[10px] font-medium text-clay-deep ring-1 ring-clay-soft/60">방금 남긴 글</span>'
+              : "") +
+            '<p class="mt-3 text-[15px] leading-relaxed text-ink-soft whitespace-pre-line">' + esc(m.text) + '</p>' +
+            '<div class="mt-5 flex items-center gap-2.5 pt-4 border-t border-cream-200">' +
+              '<span class="grid place-items-center w-8 h-8 rounded-full bg-clay-wash ring-1 ring-clay-soft/60 text-[12px] font-bold text-clay-deep">' + esc(m.from.slice(0, 1)) + '</span>' +
+              '<span class="text-[13px] font-medium text-ink">' + esc(m.from) + '</span>' +
+              (m.mine
+                ? '<span class="ml-auto flex items-center gap-1">' +
+                    '<button type="button" data-msg-copy="' + m.id + '" title="복사해서 보내기" aria-label="복사해서 보내기" ' +
+                      'class="grid place-items-center w-8 h-8 rounded-full text-ink-mute ease-spring hover:bg-cream-100 hover:text-ink">' +
+                      '<iconify-icon icon="solar:copy-linear" class="text-base"></iconify-icon></button>' +
+                    '<button type="button" data-msg-del="' + m.id + '" title="지우기" aria-label="지우기" ' +
+                      'class="grid place-items-center w-8 h-8 rounded-full text-ink-mute ease-spring hover:bg-cream-100 hover:text-clay-deep">' +
+                      '<iconify-icon icon="solar:trash-bin-minimalistic-linear" class="text-base"></iconify-icon></button>' +
+                  '</span>'
+                : "") +
+            '</div>' +
+          '</div>' +
+        '</div>';
+      msgWrap.appendChild(card);
+    });
+  }
+
+  renderMessages();
+
+  /* 한마디 남기기 */
+  var msgForm = document.querySelector("[data-msg-form]");
+  if (msgForm) {
+    var taEl = msgForm.querySelector('[name="text"]');
+    var countEl = msgForm.querySelector("[data-msg-count]");
+    taEl.addEventListener("input", function () {
+      countEl.textContent = taEl.value.length + " / 200";
+    });
+
+    msgForm.addEventListener("submit", function (ev) {
+      ev.preventDefault();
+      var from = msgForm.querySelector('[name="from"]').value.trim();
+      var text = taEl.value.trim();
+      if (!from || !text) return;
+
+      var list = loadMine();
+      list.unshift({ id: "m" + Date.now(), from: from, text: text, at: new Date().toISOString() });
+      saveMine(list);
+
+      msgForm.reset();
+      countEl.textContent = "0 / 200";
+      renderMessages();
+      msgWrap.firstElementChild.scrollIntoView({ behavior: "smooth", block: "center" });
+    });
+  }
+
+  msgWrap.addEventListener("click", function (ev) {
+    var del = ev.target.closest("[data-msg-del]");
+    var cp = ev.target.closest("[data-msg-copy]");
+
+    if (del) {
+      var id = del.getAttribute("data-msg-del");
+      saveMine(loadMine().filter(function (m) { return m.id !== id; }));
+      renderMessages();
+      return;
+    }
+    if (cp) {
+      var m = loadMine().filter(function (x) { return x.id === cp.getAttribute("data-msg-copy"); })[0];
+      if (!m) return;
+      var line = m.from + " : " + m.text;
+      var done = function () {
+        var ic = cp.querySelector("iconify-icon");
+        ic.setAttribute("icon", "solar:check-circle-linear");
+        setTimeout(function () { ic.setAttribute("icon", "solar:copy-linear"); }, 1600);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(line).then(done, function () {});
+      } else {
+        var ta = document.createElement("textarea");
+        ta.value = line; document.body.appendChild(ta); ta.select();
+        try { document.execCommand("copy"); done(); } catch (e) {}
+        document.body.removeChild(ta);
+      }
+    }
+  });
+
+  /* ────────────────────────────────────────────────────────────
+     히어로 미니 플레이어 — 영상의 일부만 확대해서 반복 재생
+     ──────────────────────────────────────────────────────────── */
+  (function () {
+    var H = D.highlight;
+    var fig = document.querySelector("[data-highlight]");
+    if (!H || !fig) return;
+
+    var v = fig.querySelector("[data-hl-video]");
+    var c = H.crop || { x: 0, y: 0, w: 100, h: 100 };
+
+    /* 잘라낸 영역이 상자를 꽉 채우도록 크기와 위치를 계산합니다.
+       Tailwind 기본 스타일의 max-width:100% 를 풀어야 확대가 잘리지 않습니다. */
+    v.style.maxWidth  = "none";
+    v.style.maxHeight = "none";
+    v.style.objectFit = "fill";
+    v.style.width  = (100 / c.w * 100) + "%";
+    v.style.height = (100 / c.h * 100) + "%";
+    v.style.left   = "-" + (c.x / c.w * 100) + "%";
+    v.style.top    = "-" + (c.y / c.h * 100) + "%";
+
+    /* 상자 비율도 잘라낸 영역에 맞춥니다 (원본 16:9 기준) */
+    fig.querySelector("[data-hl-stage]").style.aspectRatio = (c.w * 16) + " / " + (c.h * 9);
+
+    fig.querySelector("[data-hl-caption]").textContent = H.caption || "";
+    fig.querySelector("[data-hl-label]").textContent   = H.label || "";
+
+    v.addEventListener("loadeddata", function () {
+      fig.hidden = false;
+      var p = v.play();
+      if (p && p.catch) p.catch(function () {});
+    });
+    v.addEventListener("error", function () { fig.hidden = true; });
+    v.src = H.src;
+
+    /* 화면 밖으로 나가면 재생을 멈춥니다 */
+    if (window.IntersectionObserver) {
+      new IntersectionObserver(function (es) {
+        es.forEach(function (en) {
+          if (en.isIntersecting) { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+          else v.pause();
+        });
+      }, { threshold: 0.1 }).observe(fig);
+    }
+  })();
+
+  /* ────────────────────────────────────────────────────────────
+     라이트박스
+     ──────────────────────────────────────────────────────────── */
+  var lb      = document.querySelector("[data-lightbox]");
+  var lbStage = document.querySelector("[data-lb-stage]");
+  var lbCap   = document.querySelector("[data-lb-caption]");
+  var lbMeta  = document.querySelector("[data-lb-meta]");
+  var lbIndex = 0;
+
+  function openLB(i) {
+    if (!FLAT.length) return;
+    lbIndex = (i + FLAT.length) % FLAT.length;
+    var m = FLAT[lbIndex];
+    lbStage.innerHTML = "";
+
+    if (m.type === "video") {
+      /* 가림막 위치를 정확히 맞추려면 영상 비율 그대로의 상자가 필요합니다 */
+      var box = document.createElement("div");
+      box.className = "relative w-full mx-auto bg-ink";
+      box.style.aspectRatio = "16 / 9";
+      box.style.maxHeight = "74vh";
+
+      var v = document.createElement("video");
+      v.src = m.src; v.controls = true; v.autoplay = true; v.playsInline = true;
+      v.className = "absolute inset-0 w-full h-full object-contain";
+      v.addEventListener("error", function () {
+        lbStage.innerHTML = '<div class="p-16 text-center text-cream-300/70 text-[14px]">영상 파일을 찾을 수 없습니다<br><span class="text-[12px] opacity-70">' + m.src + '</span></div>';
+      });
+      box.appendChild(v);
+      applyMasks(box, m.masks);
+      lbStage.appendChild(box);
+    } else {
+      var img = document.createElement("img");
+      img.src = m.src; img.alt = m.caption || "";
+      img.className = "max-h-[74vh] w-full object-contain";
+      img.addEventListener("error", function () {
+        lbStage.innerHTML = '<div class="p-16 text-center text-cream-300/70 text-[14px]">사진 파일을 찾을 수 없습니다<br><span class="text-[12px] opacity-70">' + m.src + '</span></div>';
+      });
+      lbStage.appendChild(img);
+    }
+
+    lbCap.textContent  = m.caption || "";
+    lbMeta.textContent = m.meta || "";
+    lb.classList.remove("hidden");
+    lb.classList.add("flex");
+    document.body.style.overflow = "hidden";
+  }
+
+  function closeLB() {
+    lb.classList.add("hidden");
+    lb.classList.remove("flex");
+    lbStage.innerHTML = "";
+    document.body.style.overflow = "";
+  }
+
+  document.addEventListener("click", function (ev) {
+    var t = ev.target.closest ? ev.target.closest("[data-lb-index]") : null;
+    if (t) { openLB(+t.getAttribute("data-lb-index")); return; }
+    if (ev.target.closest("[data-lb-close]")) { closeLB(); return; }
+    if (ev.target.closest("[data-lb-prev]"))  { openLB(lbIndex - 1); return; }
+    if (ev.target.closest("[data-lb-next]"))  { openLB(lbIndex + 1); return; }
+  });
+
+  document.addEventListener("keydown", function (ev) {
+    if (lb.classList.contains("hidden")) return;
+    if (ev.key === "Escape")     closeLB();
+    if (ev.key === "ArrowLeft")  openLB(lbIndex - 1);
+    if (ev.key === "ArrowRight") openLB(lbIndex + 1);
+  });
+
+  /* ────────────────────────────────────────────────────────────
+     스크롤 진입 애니메이션
+     ──────────────────────────────────────────────────────────── */
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (en) {
+      if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); }
+    });
+  }, { rootMargin: "0px 0px -12% 0px", threshold: 0.05 });
+
+  document.querySelectorAll(".reveal:not(.in)").forEach(function (el) { io.observe(el); });
+
+  /* 안전장치 — 어떤 이유로든 관찰이 동작하지 않으면 화면에 들어온 것부터 그냥 보여줍니다 */
+  function rescue() {
+    document.querySelectorAll(".reveal:not(.in)").forEach(function (el) {
+      var r = el.getBoundingClientRect();
+      if (r.top < window.innerHeight && r.bottom > 0) el.classList.add("in");
+    });
+  }
+  window.addEventListener("scroll", function () {
+    clearTimeout(rescue._t);
+    rescue._t = setTimeout(rescue, 700);
+  }, { passive: true });
+  setTimeout(rescue, 1500);
+
+})();
+</script>
+</body>
+</html>
